@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AETHERIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inria+Serif:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 923px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.3);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .nav {
+      position: relative;
+      width: 100%;
+      padding: 32px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a,
+    .nav-search {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-menu {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-left: 8px;
+    }
+
+    .nav-menu span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background-color: #ffffff;
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 0 56px;
+      max-width: 680px;
+      margin-top: -40px;
+      z-index: 5;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-content p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 1.8vw, 25px);
+      line-height: 1.38;
+      max-width: 470px;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      z-index: 5;
+    }
+
+    .hero-ticker {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      animation: marquee 28s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= SEZIONE 2: MUSEUMS EXHIBITION ================= */
+    .museums {
+      position: relative;
+      width: 100%;
+      min-height: 921px;
+      padding: 52px 66px 84px;
+      background:
+        linear-gradient(180deg, rgba(8, 10, 22, 0.72) 0%, rgba(8, 10, 22, 0) 9%, rgba(8, 10, 22, 0) 89%, rgba(8, 10, 22, 0.85) 100%),
+        radial-gradient(ellipse 26% 36% at 2% 52%, rgba(255, 240, 155, 0.85) 0%, rgba(255, 224, 130, 0.35) 55%, rgba(255, 224, 130, 0) 100%),
+        linear-gradient(115deg, #6b72eb 0%, #7d6ef2 48%, #c07be8 100%);
+      box-shadow:
+        inset 0px 8px 28px rgba(0, 0, 0, 0.45),
+        inset 0px -10px 30px rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .museums-container {
+      position: relative;
+      max-width: 1380px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+
+    .museums-header {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    .museums-header h2 {
+      font-family: 'Inria Serif', serif;
+      font-weight: 400;
+      font-size: clamp(38px, 4.5vw, 66px);
+      line-height: 1;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .museums-header p {
+      font-family: 'Inria Serif', serif;
+      font-weight: 300;
+      font-size: clamp(20px, 2vw, 29px);
+      line-height: 1.22;
+      max-width: 480px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .butterfly-top {
+      position: absolute;
+      top: 28px;
+      left: 55%;
+      width: 96px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    .butterfly-bottom {
+      display: block;
+      margin-top: 34px;
+      margin-left: 24px;
+      width: 118px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+    }
+
+    .exhibition-list {
+      border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .exhibition-item {
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+      transition: background-color 0.3s ease;
+    }
+
+    .exhibition-item:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .exhibition-trigger {
+      width: 100%;
+      padding: 16px 8px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .exhibition-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exhibition-num {
+      font-family: 'Inria Serif', serif;
+      font-size: clamp(22px, 2.2vw, 32px);
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .exhibition-star {
+      font-size: 16px;
+      line-height: 1;
+      margin-right: 14px;
+    }
+
+    .exhibition-title {
+      font-family: 'Inria Serif', serif;
+      font-size: clamp(22px, 2.2vw, 32px);
+      font-weight: 400;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .exhibition-crosshair {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .exhibition-crosshair span {
+      position: absolute;
+      background-color: #ffffff;
+    }
+
+    .exhibition-crosshair span:nth-child(1) {
+      width: 1.5px;
+      height: 10px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .exhibition-crosshair span:nth-child(2) {
+      width: 1.5px;
+      height: 10px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .exhibition-crosshair span:nth-child(3) {
+      width: 10px;
+      height: 1.5px;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .exhibition-crosshair span:nth-child(4) {
+      width: 10px;
+      height: 1.5px;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .exhibition-item.active .exhibition-crosshair {
+      transform: rotate(45deg);
+    }
+
+    .exhibition-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 8px 0 82px;
+    }
+
+    .exhibition-item.active .exhibition-panel {
+      max-height: 160px;
+      padding-bottom: 20px;
+    }
+
+    .exhibition-panel p {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    @media (max-width: 768px) {
+      .museums {
+        padding: 40px 24px 64px;
+      }
+      .exhibition-panel {
+        padding-left: 8px;
+      }
+      .butterfly-top {
+        width: 72px;
+        left: auto;
+        right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="file:///Users/edoardomaresca/Downloads/WomanFlower.jpeg" alt="Aetheria Hero" class="hero-bg">
+
+    <header class="nav">
+      <a href="#" class="logo">AETHERIA</a>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Gallery</a>
+        <a href="#">Exhibit</a>
+        <a href="#">Artists</a>
+        <a href="#">About us</a>
+        <a href="#">Contacts</a>
+        <button class="nav-search">Search</button>
+        <button class="nav-menu"><span></span><span></span><span></span></button>
+      </nav>
+    </header>
+
+    <div class="hero-content">
+      <h1>WHERE ART FINDS<br>NEW SPACES</h1>
+      <p>Step inside immersive 3D rooms, virtual landscapes, and interactive installations where technology meets natural poetry.</p>
+    </div>
+
+    <a href="#museums" class="scroll-down">↓</a>
+
+    <div class="hero-ticker">
+      <div class="ticker-track">
+        <span>OLFACTORY ROOMS ✦</span>
+        <span>DIGITAL PAINTINGS ✦</span>
+        <span>VR AND AR ARTS ✦</span>
+        <span>3D SOUND ROOMS ✦</span>
+        <span>IMMERSIVE 3D ROOMS ✦</span>
+        <span>LEDWALL & PANELS ✦</span>
+        <span>OLFACTORY ROOMS ✦</span>
+        <span>DIGITAL PAINTINGS ✦</span>
+        <span>VR AND AR ARTS ✦</span>
+        <span>3D SOUND ROOMS ✦</span>
+        <span>IMMERSIVE 3D ROOMS ✦</span>
+        <span>LEDWALL & PANELS ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: MUSEUMS EXHIBITION -->
+  <section id="museums" class="museums">
+    <div class="museums-container">
+      <div class="museums-header">
+        <h2>MUSEUMS EXHIBITION</h2>
+        <p>Take a Glance at our Museum,<br>discover what you love the most</p>
+        <img src="file:///Users/edoardomaresca/Downloads/d70b9bcf575f8ca592c19a7685b86920.png" alt="" class="butterfly-top">
+      </div>
+
+      <div class="exhibition-list">
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">01</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">AI AND PROMPTS</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Generative installations shaped in real time by visitor prompts, turning collective imagination into evolving visual architectures.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">02</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">POINT CLOUD DYSTOPIA</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>LiDAR-scanned environments suspended between memory and digital decay, reacting to every step inside the room.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">03</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">LED WALL AND PANELS</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Floor-to-ceiling 4K HDR kinetic canvases enveloping the space in reactive light sculptures and chromatic waves.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">04</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">IMMERSIVE 8D AUDIO ROOMS</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Spatial acoustic chambers synchronized with AirPods Max and multi-channel transducers for a 360-degree sonic journey.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">05</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">VR AND AR IMMERSIVE ARTS</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Hybrid physical-virtual worlds accessible in-gallery and saveable on your device to re-experience anywhere in 360°.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">06</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">DIGITAL PAINTINGS</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Algorithmic brushstrokes and living pigments that subtly shift across day and night cycles.</p>
+          </div>
+        </div>
+
+        <div class="exhibition-item">
+          <button class="exhibition-trigger">
+            <div class="exhibition-left">
+              <span class="exhibition-num">07</span>
+              <span class="exhibition-star">✦</span>
+              <span class="exhibition-title">OLFACTORY ROOM</span>
+            </div>
+            <span class="exhibition-crosshair"><span></span><span></span><span></span><span></span></span>
+          </button>
+          <div class="exhibition-panel">
+            <p>Bespoke botanical and synthetic scent landscapes diffused in harmony with visual and sound compositions.</p>
+          </div>
+        </div>
+      </div>
+
+      <img src="file:///Users/edoardomaresca/Downloads/4e220e4a92fb8ce55bbb73295b15825e.png" alt="" class="butterfly-bottom">
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.exhibition-trigger').forEach(button => {
+      button.addEventListener('click', () => {
+        button.parentElement.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
